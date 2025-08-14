@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Roupas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="topo">
+            <div class="menu-superior">
+                <button onclick="alert('Sobre a loja: Sua moda, seu estilo!')">Sobre a Loja</button>
+                <button onclick="alert('Categoria: Roupas masculinas, femininas e infantis!')">Categorias</button>
+                <button onclick="window.location.href='carrinho.html'">Ver Carrinho</button>
+            </div>
+            <img src="img/roupas_banner.png" alt="Loja de Roupas">
+        </div>
+        <div class="conteudo">
+            <h2>Coleção Verão 2025</h2>
+            <div class="info-loja">
+                <img src="img/logo_loja.png" alt="Logo da loja">
+                <span>Fashion Store</span>
+            </div>
+            <p class="descricao">Descubra as últimas tendências e vista-se com estilo e conforto.</p>
+            <p class="preco">A partir de R$ 59,90</p>
+            <button class="botao-comprar" onclick="comprar()">Comprar Agora</button>
+
+            <p class="titulo-itens">Itens em Destaque</p>
+            <ul class="lista-itens">
+                <li>
+                    <img src="img/camiseta.png" alt="Camiseta">
+                    <span>Camiseta Básica</span>
+                    <button onclick="selecionarItem('Camiseta Básica')">Adicionar</button>
+                </li>
+                <li>
+                    <img src="img/calca_jeans.png" alt="Calça Jeans">
+                    <span>Calça Jeans Slim</span>
+                    <button onclick="selecionarItem('Calça Jeans Slim')">Adicionar</button>
+                </li>
+                <li>
+                    <img src="img/vestido.png" alt="Vestido">
+                    <span>Vestido Floral</span>
+                    <button onclick="selecionarItem('Vestido Floral')">Adicionar</button>
+                </li>
+                <li>
+                    <img src="img/bermuda.png" alt="Bermuda">
+                    <span>Bermuda Cargo</span>
+                    <button onclick="selecionarItem('Bermuda Cargo')">Adicionar</button>
+                </li>
+                <li>
+                    <img src="img/jaqueta.png" alt="Jaqueta">
+                    <span>Jaqueta Bomber</span>
+                    <button onclick="selecionarItem('Jaqueta Bomber')">Adicionar</button>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+
+    <script>
+        function selecionarItem(itemNome) {
+            const button = document.querySelector(`.lista-itens button[onclick="selecionarItem(\'${itemNome}\')"]`);
+            if (!button) return;
+
+            let box = button.parentElement.querySelector(".selecionado-box");
+
+            if (itensSelecionados.includes(itemNome)) {
+                // Item já selecionado, deselecionar
+                itensSelecionados = itensSelecionados.filter(nome => nome !== itemNome);
+                if (box) {
+                    box.remove();
+                }
+                button.textContent = "Adicionar";
+            } else {
+                // Item não selecionado, selecionar
+                itensSelecionados.push(itemNome);
+                if (!box) {
+                    box = document.createElement("span");
+                    box.className = "selecionado-box";
+                    box.style.marginLeft = "10px";
+                    box.style.color = "green";
+                    button.parentElement.appendChild(box);
+                }
+                box.textContent = "Adicionado!";
+                button.textContent = "Remover";
+            }
+        }
+
+        let itensSelecionados = [];
+
+        function comprar() {
+            const todosProdutos = [
+                { nome: "Camiseta Básica", preco: 59.90 },
+                { nome: "Calça Jeans Slim", preco: 129.90 },
+                { nome: "Vestido Floral", preco: 99.90 },
+                { nome: "Bermuda Cargo", preco: 79.90 },
+                { nome: "Jaqueta Bomber", preco: 189.90 }
+            ];
+
+            const produtosSelecionados = todosProdutos.filter(produto =>
+                itensSelecionados.includes(produto.nome)
+            );
+
+            localStorage.setItem("produtos", JSON.stringify(produtosSelecionados));
+            window.location.href = "carrinho.html";
+        }
+    </script>
+    <style>
+        .selecionado-box {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</body>
+
+</html>
+
